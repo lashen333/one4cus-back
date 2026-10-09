@@ -17,6 +17,9 @@ import {ingestionRoutes} from "./modules/ingestion/ingestion.route.js";
 import { draftsRoutes } from "./modules/drafts/drafts.route.js";
 import { publicRoutes } from "./modules/public/public.route.js";
 
+//module for meta tracking
+import { metaRoutes } from "./modules/meta/meta.route.js";
+
 export async function buildApp() {
   const app = Fastify({
     logger: {
@@ -48,10 +51,19 @@ export async function buildApp() {
   await app.register(ingestionRoutes, { prefix: "/api" });
   await app.register(draftsRoutes, { prefix: "/api" });
   await app.register(publicRoutes, { prefix: "/api" });
+  await app.register(metaRoutes, { prefix: "/api" });
+
+  //tempory test route
+  {/*app.get("/api/test-backend-error",async () => {
+    throw new Error("Testing one4cus backend logging");
+  });
+  */}
   
   //register hooks
   registerNotFoundHandler(app);
   registerErrorHandler(app);
+
+  
 
   return app;
 }

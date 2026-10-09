@@ -22,9 +22,15 @@ const envSchema = z.object({
   MAINTENANCE_MODE: z.coerce.boolean().default(false),
 
   FRONTEND_REVALIDATION_URL: z.string().url().optional(),
-FRONTEND_REVALIDATION_SECRET: z.string().optional(),
+  FRONTEND_REVALIDATION_SECRET: z.string().optional(),
 
-  N8N_INTERNAL_API_KEY: z.string().min(1)
+  N8N_INTERNAL_API_KEY: z.string().min(1),
+
+  //meta tracking
+
+  META_PIXEL_ID: z.string().min(1),
+  META_CAPI_ACCESS_TOKEN: z.string().min(1),
+  META_GRAPH_API_VERSION: z.string().min(1),
 });
 
 const parsedEnv = envSchema.safeParse(process.env);
